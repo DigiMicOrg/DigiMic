@@ -29,8 +29,14 @@ the `N` consumers first and the `M` resources second; see
 The default generators draw random uptake and leakage matrices. Supply `λ`,
 the total leakage fraction assigned to every resource row:
 
-```julia
+```@example parameters
+using MiCRM
+
 parameters = MiCRM.Parameters.generate_params(10, 8; λ=0.3)
+
+@assert size(parameters.u) == (10, 8) # hide
+@assert size(parameters.l) == (8, 8) # hide
+nothing # hide
 ```
 
 ```@docs

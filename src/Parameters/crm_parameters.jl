@@ -1,7 +1,5 @@
 #defaults
-"""
-default params
-"""
+# Internal default parameter generators.
 default_m(N,M,kw) = ones(N)
 default_ρ(N,M,kw) = ones(M) 
 default_ω(N,M,kw) = ones(M)

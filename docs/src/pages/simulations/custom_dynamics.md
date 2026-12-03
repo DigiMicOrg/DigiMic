@@ -25,9 +25,12 @@ additional states.
 The following growth callback first applies the default growth dynamics and
 then adds a constant per-capita mortality rate:
 
-```julia
+```@example custom_dynamics
 using MiCRM
 using OrdinaryDiffEq
+using Random
+
+Random.seed!(1234)
 
 parameters = MiCRM.Parameters.generate_params(
     6,
@@ -58,4 +61,8 @@ problem = ODEProblem(
     parameters,
 )
 solution = solve(problem, Tsit5())
+
+@assert solution.t[end] == problem.tspan[end] # hide
+@assert all(isfinite, solution.u[end]) # hide
+nothing # hide
 ```

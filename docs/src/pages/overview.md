@@ -45,7 +45,10 @@ but array-valued fields such as `u` and `l` remain mutable. The following
 example constructs an unstructured parameter set directly. It uses different
 consumer and resource counts to make the matrix dimensions explicit.
 
-```julia
+```@example basic_usage
+using Random
+
+Random.seed!(1234)
 N, M, leakage = 10, 8, 0.3
 
 # Each consumer has a normalised distribution over M resources.
@@ -70,17 +73,25 @@ parameters = (
     l=l,
     kw=(λ=leakage,),
 )
+
+@assert size(parameters.u) == (N, M) # hide
+@assert size(parameters.l) == (M, M) # hide
+nothing # hide
 ```
 
 In most cases, use [`MiCRM.Parameters.generate_params`](@ref) instead. Its
 default uptake rows sum to one and its default leakage rows sum to the required
 `λ` value.
 
-```julia
+```@example basic_usage
 using MiCRM
 
 N, M, leakage = 10, 8, 0.3
 parameters = MiCRM.Parameters.generate_params(N, M; λ=leakage)
+
+@assert size(parameters.u) == (N, M) # hide
+@assert size(parameters.l) == (M, M) # hide
+nothing # hide
 ```
 
 Custom generators can be supplied through the `f_m`, `f_ρ`, `f_ω`, `f_u`, and
@@ -97,8 +108,7 @@ Its component callbacks can be replaced without rewriting the full model; see
 `MiCRM` supplies the model derivative, while `OrdinaryDiffEq` supplies the
 `ODEProblem`, solver algorithms, and `solve` function.
 
-```julia
-using MiCRM
+```@example basic_usage
 using OrdinaryDiffEq
 
 initial_state = ones(parameters.N + parameters.M)
@@ -111,6 +121,10 @@ problem = ODEProblem(
     parameters,
 )
 solution = solve(problem, Tsit5())
+
+@assert solution.t[end] == timespan[end] # hide
+@assert all(isfinite, solution.u[end]) # hide
+nothing # hide
 ```
 
 The state vector contains all ``N`` consumers followed by all ``M`` resources.
