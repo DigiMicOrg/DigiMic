@@ -1,5 +1,7 @@
 # DigiMic.jl
 
+<img src="docs/src/assets/logo.svg" alt="DigiMic logo" width="56">
+
 [![CI](https://github.com/DigiMicOrg/DigiMic/actions/workflows/CI.yml/badge.svg)](https://github.com/DigiMicOrg/DigiMic/actions/workflows/CI.yml)
 
 DigiMic.jl is an early-stage Julia package for constructing and simulating
